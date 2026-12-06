@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="panel ask" id="ask">
+    <h2>Check the weather</h2>
+    <p>Enter a city and how many days of forecast you want.</p>
+    <form id="askform" autocomplete="off">
+      <label>City<input id="askcity" type="text" placeholder="e.g. Agra" required autofocus></label>
+      <label>Days<input id="askdays" type="number" min="1" max="10" value="3" required></label>
+      <button type="submit">Get weather</button>
+    </form>
+    <p id="askerr" class="error" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+  <header class="top">
+    <div>
+      <h1 id="place">–</h1>
+      <p class="meta"><span id="cond">Loading…</span><i></i><span id="when"></span></p>
+    </div>
+    <form id="search" autocomplete="off">
+      <input id="city" type="text" placeholder="Search city" aria-label="City">
+      <input id="days" type="number" min="1" max="10" value="3" aria-label="Forecast days">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  
+  <section class="panel now">
+    <div class="now-left">
+      <img id="icon" src="icons/sun.svg" alt="">
+      <div>
+        <div class="temp"><span id="temp">--</span><sup>°C</sup></div>
+        <p class="hl">High <b id="hi">--°</b><i></i>Low <b id="lo">--°</b></p>
+      </div>
+    </div>
+    <div class="now-right">
+      <div class="chart-head"><span>Daily range</span><span class="legend"><em class="k max"></em>Max<em class="k avg"></em>Avg<em class="k min"></em>Min</span></div>
+      <svg id="chart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
+      <div id="chart-x" class="chart-x"></div>
+    </div>
+  </section>
+
+  <section class="panel days" id="daylist" aria-label="Forecast"></section>
+  <p class="foot">Data from your Weather API</p>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
